@@ -31,3 +31,14 @@ jobs:
       - name: Build Docker Image
         run: |
           docker build -t zero-downtime-app:${{ github.sha }} .
+
+      -  name: Create Build Info
+        run: |
+         mkdir output
+         echo "Build Successful" > output/build-info.txt
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-files
+          path: output/
